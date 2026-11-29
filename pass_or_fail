@@ -14,6 +14,6 @@ nn = MLPClassifier(
 nn.fit(x, y)
 
 
-x_test = np.array([[0], [3.24606], [3.5]])
+x_test = np.array([[1], [2], [3.5]])
 print(nn.predict_proba(x_test).round(4))
 print(nn.predict(x_test))
