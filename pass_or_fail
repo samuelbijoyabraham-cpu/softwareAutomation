@@ -1,0 +1,19 @@
+from sklearn.neural_network import MLPClassifier
+import pandas as pd
+import numpy as np
+
+data = pd.read_csv("pass_fail.csv")
+x = data[["Time Spent Studying (hours)"]].to_numpy()
+y = data["Exam Result"].to_numpy()
+
+nn = MLPClassifier(   
+    hidden_layer_sizes=(2), max_iter=500,
+    learning_rate_init=0.1, random_state=0
+
+)
+nn.fit(x, y)
+
+
+x_test = np.array([[0], [3.24606], [3.5]])
+print(nn.predict_proba(x_test).round(4))
+print(nn.predict(x_test))
