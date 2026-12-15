@@ -1,0 +1,17 @@
+from sklearn.neural_network import MLPClassifier
+import pandas as pd
+import numpy as np
+
+xtrain = pd.read_csv("123_xtest.csv").to_numpy()
+ytrain = pd.read_csv("123_ytrain.csv").to_numpy().reshape(-1)
+xtest = pd.read_csv("123_xtest.csv").to_numpy()
+
+
+nn = MLPClassifier (
+    hidden_layer_sizes=(10, 20, 30), max_iter=500,
+    learning_rate=0.001, random_state=0
+)
+nn.fit(xtrain, ytrain)
+
+print(nn.predict_proba(xtest).round(3))
+print(nn.predict(xtest))

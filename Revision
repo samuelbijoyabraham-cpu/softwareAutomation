@@ -1,0 +1,26 @@
+from sklearn.linear_model import LogisticRegression
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = pd.read_csv("rain.csv")
+
+x = data["Sunshine"].to_numpy()
+y = data["RainTomorrow"].to_numpy()
+
+X = x.reshape(-1,1)
+model = LogisticRegression()
+model.fit(X,y)
+
+beta0 = model.intercept_
+beta1 = model.coef_[0]
+x_model = np.linspace(-10, 20, 100)
+y_model = 1/(1+np.exp(-beta0 + beta1*x_model))
+
+plt.figure(figsize = (5,4))
+plt.plot(x_model, y_model, color = "red")
+plt.scatter(x, y, alpha= 0.1)
+plt.xlabel("Sunshine")
+plt.ylabel("RainTomorrow")
+plt.show()
+           
